@@ -39,7 +39,7 @@ jobs:
 
   pord:
     runs-on: ubuntu-latest
-    needs: [built]
+    needs: [built, deploy,tests]
     steps:
       - uses: actions/checkout@v7
       - run: echo "pord is done"
