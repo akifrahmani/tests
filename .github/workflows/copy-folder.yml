@@ -1,0 +1,22 @@
+name: pull-another-repo-code
+
+on:
+  push:
+    branches:
+      - "**"
+
+  workflow_dispatch:
+
+jobs:
+  pull-another-repo-code:
+  
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: akifRrahmani/devops-ansible-roles-2026
+          path: ansible-role
+      - run: echo "echo download repo sucsessfully"
+      
+    
