@@ -1,0 +1,24 @@
+name: matrix-example
+
+on:
+  push:
+    branches:
+      - "**"
+jobs:
+  first-job:
+    strategy:
+      fail-fast: false
+      matrix:
+        java_version: ["17","21"]
+      max-parallel: 2
+
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: demo
+        run: echo "my java versio is ${{matrix.java_version}}"
+
+      - name: install java
+        run: |
+          sudo apt update 
+          sudo apt install openjdk-${{matrix.java_version}}-jdk -y
